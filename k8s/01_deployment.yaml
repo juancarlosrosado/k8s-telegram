@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mi-app
+  template:
+    metadata:
+      labels:
+        app: mi-app
+    spec:
+      containers:
+      - name: api
+        image: juankiross/api-k8s:v2
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80
+      - name: telegram
+        image: juankiross/telegram-k8s:v2
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 81
+        env:
+        - name: API
+          value: "Hello from the environment"
+        - name: VAR2
+          value: "Such a sweet sorrow"
